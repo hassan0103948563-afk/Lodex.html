@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>•⸙𓍝𝐙𝐘𝐏𝐇𝐄𝐑𝐎𝐍 𓃵𝐋𝐄𝐆𝐄𝐍𝐃𝐀𝐑𝐘•⸙𓍝</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+color:white;
+overflow-x:hidden;
+background:#0a0f0d;
+}
+
+/* BACKGROUND */
+@keyframes bgmove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* PAGES */
+.page{display:none;padding:15px;}
+.active{display:block;}
+
+/* MEMBERS */
+#members.page{
+min-height:100vh;
+background: linear-gradient(120deg,#7a0000,#0b3d2e,#b3001b);
+background-size:300% 300%;
+animation:bgmove 12s ease infinite;
+}
+
+/* RECRUIT */
+#recruit.page{
+min-height:100vh;
+background: linear-gradient(120deg,#ff4d6d,#b8ffcc,#ffe6e6);
+background-size:300% 300%;
+animation:bgmove 10s ease infinite;
+color:#111;
+}
+
+/* PENDING */
+#pending.page{
+min-height:100vh;
+background: linear-gradient(120deg,#002b1f,#0f3d2e,#1b1b1b);
+background-size:300% 300%;
+animation:bgmove 14s ease infinite;
+}
+
+/* HEADER */
+header{
+text-align:center;
+padding:18px;
+font-size:26px;
+color:#ffd700;
+border-bottom:2px solid #00ff88;
+}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:center;
+gap:10px;
+padding:10px;
+flex-wrap:wrap;
+}
+
+nav button{
+padding:10px 14px;
+border:none;
+border-radius:12px;
+background:#0f3d2e;
+color:#ffd700;
+cursor:pointer;
+}
+
+/* CARD */
+.card{
+width:90%;
+max-width:420px;
+background:rgba(10,20,15,0.6);
+margin:10px auto;
+padding:12px;
+border-radius:15px;
+display:flex;
+gap:12px;
+align-items:center;
+border:1px solid rgba(0,255,136,0.2);
+}
+
+.card img{
+width:60px;
+height:60px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid #ff3b3b;
+}
+
+/* NAME */
+.name{
+font-size:20px;
+font-weight:bold;
+text-transform:uppercase;
+}
+
+/* INFO */
+.small{
+font-size:12px;
+color:#00ff88;
+}
+
+/* BUTTON */
+button.action{
+width:90%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:linear-gradient(90deg,#00c853,#ff3b3b);
+color:white;
+cursor:pointer;
+}
+
+/* ADMIN */
+#adminBtn{
+position:fixed;
+bottom:10px;
+right:10px;
+background:#0b3d2e;
+padding:10px;
+border-radius:10px;
+font-size:12px;
+cursor:pointer;
+color:#ffd700;
+border:1px solid #00ff88;
+}
+
+/* PARTICULES */
+.particle{
+position:fixed;
+width:4px;
+height:4px;
+background:#00ff88;
+border-radius:50%;
+opacity:0.3;
+animation:float 10s infinite linear;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* 🔥 INPUT AMÉLIORÉ (TA DEMANDE) */
+input{
+width:92%;
+padding:16px;
+margin:8px auto;
+display:block;
+border:none;
+border-radius:12px;
+font-size:16px;
+outline:none;
+background:rgba(255,255,255,0.92);
+color:#111;
+}
+</style>
+</head>
+
+<body>
+
+<header>•⸙𓍝𝐙𝐘𝐏𝐇𝐄𝐑𝐎𝐍 𓃵𝐋𝐄𝐆𝐄𝐍𝐃𝐀𝐑𝐘•⸙𓍝</header>
+
+<nav>
+<button onclick="show('members')">•⸙𓍝𝐌𝐄𝐌𝐁𝐄𝐑𝐒•⸙𓍝</button>
+<button onclick="show('recruit')">•⸙𓍝𝐑𝐄𝐂𝐑𝐔𝐓𝐄𝐌𝐄𝐍𝐓•⸙𓍝</button>
+<button onclick="show('pending')">•⸙𓍝𝐀𝐓𝐓𝐄𝐍𝐓𝐄•⸙𓍝</button>
+</nav>
+
+<audio id="music" loop>
+<source src="https://drive.google.com/uc?export=download&id=1U8DuugRWmIkHPQh9kQQ7CdQK5hYH7rZe">
+</audio>
+
+<div id="members" class="page active"></div>
+
+<div id="recruit" class="page">
+
+<h3 align="center">•⸙𓍝𝐑𝐄𝐂𝐑𝐔𝐓𝐄𝐌𝐄𝐍𝐓•⸙𓍝</h3>
+
+<input id="name" placeholder="•⸙𓍝 ENTRE TON NOM •⸙𓍝">
+<input type="file" id="photo">
+
+<h4>𝐉𝐔𝐑𝐄𝐌𝐄𝐍𝐓 𝐂𝐋𝐀𝐍</h4>
+
+<label><input type="checkbox" id="c1"> Respect</label><br>
+<label><input type="checkbox" id="c2"> Protection</label><br>
+<label><input type="checkbox" id="c3"> Fidélité</label><br>
+<label><input type="checkbox" id="c4"> Combat</label><br>
+<label><input type="checkbox" id="c5"> Jamais trahir</label><br><br>
+
+<button class="action" onclick="send()">𝐂𝐎𝐍𝐅𝐈𝐑𝐌𝐄𝐑</button>
+</div>
+
+<div id="pending" class="page">
+<h3 align="center">•⸙𓍝𝐀𝐓𝐓𝐄𝐍𝐓𝐄•⸙𓍝</h3>
+<div id="pendingList"></div>
+</div>
+
+<div id="adminBtn" onclick="admin()">ADMIN</div>
+
+<script>
+
+let members = JSON.parse(localStorage.getItem("members")) || [];
+let pending = JSON.parse(localStorage.getItem("pending")) || [];
+
+/* MUSIC */
+document.body.addEventListener("click",()=>{
+document.getElementById("music").play();
+},{once:true});
+
+/* SHOW */
+function show(p){
+document.querySelectorAll(".page").forEach(e=>e.classList.remove("active"));
+document.getElementById(p).classList.add("active");
+}
+
+/* SEND */
+function send(){
+
+let name=document.getElementById("name").value.trim();
+let file=document.getElementById("photo").files[0];
+
+if(!name || !file) return alert("Remplis tout");
+
+if(!(c1.checked&&c2.checked&&c3.checked&&c4.checked&&c5.checked))
+return alert("Serment obligatoire");
+
+let reader=new FileReader();
+
+reader.onload=e=>{
+pending.push({
+name:name,
+photo:e.target.result,
+time:Date.now()
+});
+
+localStorage.setItem("pending",JSON.stringify(pending));
+show("members");
+};
+
+reader.readAsDataURL(file);
+}
+
+/* ADMIN */
+function admin(){
+let pass=prompt("Code admin ?");
+if(pass!="123vise") return alert("refusé");
+show("pending");
+renderPending();
+}
+
+/* APPROVE */
+function approve(i){
+members.unshift(pending[i]);
+pending.splice(i,1);
+
+localStorage.setItem("members",JSON.stringify(members));
+localStorage.setItem("pending",JSON.stringify(pending));
+
+renderMembers();
+renderPending();
+}
+
+/* MEMBERS + DÉCOMPTE */
+function renderMembers(){
+
+let box=document.getElementById("members");
+box.innerHTML="<h3 align='center'>📜 MEMBERS</h3>";
+
+members.forEach(m=>{
+
+let diff=Date.now()-m.time;
+
+let d=Math.floor(diff/(1000*60*60*24));
+let h=Math.floor((diff/(1000*60*60))%24);
+let mn=Math.floor((diff/(1000*60))%60);
+let s=Math.floor((diff/1000)%60);
+
+box.innerHTML+=`
+<div class="card">
+<img src="${m.photo}">
+<div>
+<div class="name">
+${m.name}
+${m.name.toLowerCase()=="mr devis prime"
+? '<span style="color:#1DA1F2">✓</span>'
+: '✔'}
+</div>
+
+<div class="small">
+⏱ ${d}j ${h}h ${mn}m ${s}s actif
+</div>
+
+</div>
+</div>`;
+});
+}
+
+/* PENDING */
+function renderPending(){
+let box=document.getElementById("pendingList");
+box.innerHTML="";
+pending.forEach((m,i)=>{
+box.innerHTML+=`
+<div class="card">
+<img src="${m.photo}">
+<div>
+<div class="name">${m.name}</div>
+<button class="action" onclick="approve(${i})">Accepter</button>
+</div>
+</div>`;
+});
+}
+
+renderMembers();
+setInterval(renderMembers,1000);
+
+</script>
+
+</body>
+  </html>
